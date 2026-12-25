@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Site Path Redirector",
+  "version": "1.4",
+  "description": "Redirect websites and optionally translate path prefixes.",
+  "permissions": ["storage", "tabs", "webRequest", "webRequestBlocking"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Add a redirect rule",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+"browser_specific_settings": {
+  "gecko": {
+    "id": "site-path-redirector@example.invalid",
+    "data_collection_permissions": {
+      "required": ["none"]
+    }
+  }
+}
+}

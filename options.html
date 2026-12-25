@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Manage redirects</title>
+  <style>
+    body { font: 15px system-ui, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ccc; vertical-align: middle; }
+    input[type="text"] { box-sizing: border-box; width: 100%; min-width: 100px; padding: 6px; }
+    .actions { white-space: nowrap; }
+    button { padding: 6px 10px; margin-right: 4px; }
+    #status { min-height: 1.3em; }
+  </style>
+</head>
+<body>
+  <h1>Manage redirects</h1>
+  <p>Edit rules in place, toggle them on or off, or remove them.</p>
+  <p id="status" role="status"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Enabled</th>
+        <th>Source host</th>
+        <th>Match prefix</th>
+        <th>Destination host</th>
+        <th>Replace prefix</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="rules"></tbody>
+  </table>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Redirect rules</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; width: 360px; margin: 16px; }
+    label { display: block; margin: 10px 0 4px; }
+    input[type="text"] { box-sizing: border-box; width: 100%; padding: 7px; }
+    button { margin: 10px 6px 0 0; padding: 7px 10px; }
+    .hint { color: #555; font-size: 12px; }
+    #status { min-height: 1.2em; }
+    details { margin-top: 18px; border-top: 1px solid #ccc; padding-top: 12px; }
+    summary { cursor: pointer; font-weight: 600; }
+    .rule { border-bottom: 1px solid #ddd; padding: 10px 0; }
+    .rule-main { display: flex; gap: 8px; align-items: flex-start; }
+    .rule-text { overflow-wrap: anywhere; flex: 1; }
+    .rule-state { color: #555; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Add a redirect</h2>
+
+  <form id="rule-form">
+    <label for="source">Source hostname</label>
+    <input id="source" type="text" placeholder="website.com" required>
+
+    <label for="destination">Destination hostname</label>
+    <input id="destination" type="text" placeholder="otherwebsite.com" required>
+
+<label>
+  <input id="strip-path" type="checkbox">
+  Strip path after redirect
+</label>
+
+    <label for="from">Match path prefix</label>
+    <input id="from" type="text" placeholder="/lib">
+
+    <label for="to">Replace with path prefix</label>
+    <input id="to" type="text" placeholder="/shelf">
+    <div class="hint">Leave both path fields blank to redirect without changing paths.</div>
+
+    <button type="submit">Add rule</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+<details id="current-rules-dropdown">
+  <summary id="current-heading">This website</summary>
+  <div id="current-rules"></div>
+</details>
+
+<details id="other-rules-dropdown">
+  <summary>All other websites</summary>
+  <div id="other-rules"></div>
+</details>
+
+
+  <script src="popup.js"></script>
+</body>
+</html>
